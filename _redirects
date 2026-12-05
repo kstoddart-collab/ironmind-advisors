@@ -47,3 +47,6 @@
 /nextmove.html  /nextmove  301!
 /next-move  /nextmove  301
 /thenextmove  /nextmove  301
+
+# /masters — IronMind Masters (hidden: noindex, not in sitemap or nav)
+/masters.html  /masters  301!

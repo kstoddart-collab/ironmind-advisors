@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IronMind Masters | Counseling for the Later Chapters of Life</title>
+<meta name="description" content="IronMind Masters is a counseling practice in development for older adults and their families. It is not yet accepting clients.">
+<!-- Hidden page: keep out of search, the sitemap and all site navigation until launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.ironmindadvisors.com/masters">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+  :root{
+    --navy:#14213a; --navy-deep:#0d1728; --navy-soft:#24344f;
+    --gold:#a6853c; --gold-deep:#8a6d2c; --gold-lt:#d9bf7c;
+    --cream:#f7f5f0; --paper:#fdfcfa; --line:#e4dfd3;
+    --ink:#1b2437; --ink-2:#48526a; --muted:#737b8c;
+    --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Nunito Sans","Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  /* Slightly larger base type than the rest of the site: this page is read by older eyes. */
+  body{margin:0;background:var(--paper);color:var(--ink-2);font-family:var(--sans);font-size:18.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:var(--gold-deep)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .narrow{max-width:820px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);margin:0;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(30px,4vw,44px);line-height:1.12}
+  h3{font-size:24px;line-height:1.25}
+  p{margin:0 0 1em}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 16px}
+  .lede{font-size:20.5px;color:var(--ink-2);max-width:62ch}
+  section{padding:clamp(56px,8vw,96px) 0}
+  .tint{background:var(--cream)}
+  .dark{background:var(--navy);color:#d5dbe7}
+  .dark h2,.dark h3{color:#fff}
+  .dark .eyebrow{color:var(--gold-lt)}
+
+  .btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:18px 28px;border-radius:3px;border:1px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .btn svg{width:22px;height:12px;flex:none}
+  .btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn-gold:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+  :focus-visible{outline:3px solid var(--gold-lt);outline-offset:3px}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+  .brand{text-decoration:none;text-align:center;line-height:1;color:var(--navy)}
+  .brand b{display:block;font-family:var(--sans);font-weight:600;font-size:25px;letter-spacing:.09em}
+  .brand span{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:5px;font-size:10px;font-weight:700;letter-spacing:.42em;color:var(--gold-deep);padding-left:.42em}
+  .brand span::before,.brand span::after{content:"";height:1px;width:22px;background:var(--gold)}
+  .nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
+  .nav a.l{font-size:16px;color:var(--ink);text-decoration:none}
+  .nav a.l:hover{color:var(--gold-deep)}
+  .nav .btn{padding:12px 22px;font-size:12.5px;letter-spacing:.1em}
+  @media(max-width:900px){.nav a.l{display:none}}
+
+  /* status strip */
+  .status{background:var(--navy-deep);color:#e8ecf3;font-size:15px;padding:11px 0;text-align:center}
+  .status b{color:var(--gold-lt);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-right:10px}
+
+  /* hero */
+  .hero{position:relative;padding:0;background:var(--navy);color:#fff;overflow:hidden}
+  .hero .art{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:min(760px,70vw);height:auto;opacity:.9}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,58,1) 0%,rgba(20,33,58,.92) 38%,rgba(20,33,58,.35) 72%,rgba(20,33,58,0) 100%)}
+  .hero .wrap{position:relative;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px);min-height:min(72vh,580px);display:flex;flex-direction:column;justify-content:center}
+  .hero .kicker{font-size:14px;letter-spacing:.46em;text-transform:uppercase;margin:0 0 22px;color:var(--gold-lt);font-weight:700}
+  .hero h1{color:#fff;font-size:clamp(40px,6vw,70px);line-height:1.04;max-width:12em}
+  .hero .sub{font-family:var(--serif);font-size:clamp(23px,2.8vw,32px);color:var(--gold-lt);margin:18px 0 22px;line-height:1.2}
+  .hero p.body{max-width:33em;font-size:19.5px;color:#f1f3f7;margin-bottom:30px}
+  @media(max-width:860px){.hero .art{opacity:.28;right:-220px}.hero .shade{display:none}}
+
+  /* name */
+  .name .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:center}
+  .quote{background:var(--cream);padding:32px 26px;border-left:1px solid var(--gold)}
+  .quote q{display:block;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--navy);quotes:"\201C" "\201D"}
+  .quote cite{display:block;margin-top:20px;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+  @media(max-width:900px){.name .wrap{grid-template-columns:1fr}}
+
+  /* focus areas */
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .area{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:28px 26px}
+  .area h3{margin-bottom:10px}
+  .area p{margin:0;font-size:17.5px}
+  @media(max-width:980px){.areas{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.areas{grid-template-columns:1fr}}
+  .scope{margin:30px 0 0;font-size:16px;color:var(--muted);max-width:74ch}
+
+  /* family */
+  .family .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .checks{list-style:none;margin:0;padding:0;font-family:var(--serif);font-size:22px;color:#fff}
+  .checks li{padding:12px 0 12px 34px;border-bottom:1px solid rgba(255,255,255,.18);position:relative;line-height:1.3}
+  .checks li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:7px;border-left:2px solid var(--gold-lt);border-bottom:2px solid var(--gold-lt);transform:rotate(-45deg)}
+  @media(max-width:820px){.family .wrap{grid-template-columns:1fr}}
+
+  /* approach */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);padding:28px 26px}
+  .steps li::before{content:counter(s);font-family:var(--serif);font-size:40px;color:var(--gold-deep);line-height:1;display:block;margin-bottom:14px}
+  .steps h3{margin-bottom:8px}
+  .steps p{margin:0;font-size:17.5px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr}}
+
+  /* about */
+  .creds{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .creds li{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17.5px}
+  .creds b{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);padding-top:4px}
+  @media(max-width:600px){.creds li{grid-template-columns:1fr;gap:2px}}
+  .note{background:var(--cream);border-left:3px solid var(--gold);padding:16px 20px;font-size:17px;margin:26px 0 0}
+
+  /* notify */
+  #notify{background:var(--cream)}
+  .card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:clamp(24px,4vw,48px);max-width:760px;margin:0 auto}
+  .card h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+  .field{display:grid;gap:8px;margin:24px 0 16px}
+  .field label{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
+  .row input{flex:1 1 280px;min-width:0;font:inherit;padding:16px 14px;border:1px solid #9aa1ae;border-radius:3px;color:var(--ink);background:#fff}
+  .fine{font-size:15px;color:var(--muted);line-height:1.5;margin:0}
+  .done{font-family:var(--serif);font-size:24px;color:var(--navy);margin:22px 0 0}
+  .err{color:#8c2b20;font-size:16px;font-weight:600;margin:10px 0 0}
+  [hidden]{display:none!important}
+
+  /* crisis + footer */
+  .crisis{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;font-size:17px;color:var(--ink)}
+  .crisis p{margin:0;max-width:86ch}
+  footer{background:var(--navy-deep);color:#aab3c4;padding:40px 0;font-size:14.5px}
+  footer .wrap{display:grid;gap:18px}
+  footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+  footer a{color:#dfe4ee;text-decoration:none}
+  footer a:hover{color:var(--gold-lt)}
+  footer p{margin:0;max-width:82ch;line-height:1.55}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/masters" aria-label="IronMind Masters"><b>IRONMIND</b><span>MASTERS</span></a>
+    <nav class="nav" aria-label="Page">
+      <a class="l" href="#name">Why "Masters"</a>
+      <a class="l" href="#focus">What it's for</a>
+      <a class="l" href="#family">For families</a>
+      <a class="l" href="#kenny">Meet Kenny</a>
+      <a class="btn btn-gold" href="#notify">Tell me when it opens</a>
+    </nav>
+  </div>
+</header>
+
+<div class="status"><div class="wrap"><b>In development</b>IronMind Masters is not yet accepting clients.</div></div>
+
+<main>
+<section class="hero">
+  <!-- Growth rings: the longer the life, the more there is to read. -->
+  <svg class="art" viewBox="0 0 760 760" fill="none" aria-hidden="true">
+    <g stroke="#d9bf7c" stroke-linecap="round">
+      <circle cx="380" cy="380" r="14" stroke-width="2.5" opacity=".95"/>
+      <path d="M380 344c22 0 37 15 37 36s-16 37-38 37-36-17-36-37 15-36 37-36z" stroke-width="2" opacity=".9"/>
+      <path d="M382 312c40 1 67 30 66 69s-31 68-70 67-66-31-65-69 30-68 69-67z" stroke-width="2" opacity=".82"/>
+      <path d="M379 276c58-1 104 46 104 105s-48 103-106 102-102-47-101-105 46-101 103-102z" stroke-width="1.8" opacity=".74"/>
+      <path d="M383 238c80 2 141 66 139 145s-67 140-146 138-139-66-137-145 65-140 144-138z" stroke-width="1.8" opacity=".64"/>
+      <path d="M378 198c101-2 183 80 182 183s-83 181-185 180-180-82-179-184 81-177 182-179z" stroke-width="1.6" opacity=".54"/>
+      <path d="M384 156c125 3 222 104 219 228s-105 221-229 218-220-104-217-228 103-221 227-218z" stroke-width="1.6" opacity=".44"/>
+      <path d="M377 112c149-3 269 117 268 268s-121 267-270 266-266-120-265-270 118-261 267-264z" stroke-width="1.4" opacity=".34"/>
+      <path d="M385 66c174 4 311 146 307 320s-147 310-321 306-309-146-305-320 145-310 319-306z" stroke-width="1.4" opacity=".24"/>
+      <path d="M376 18c200-4 362 158 360 360s-162 358-362 356-356-160-354-362 156-350 356-354z" stroke-width="1.2" opacity=".15"/>
+    </g>
+  </svg>
+  <div class="shade"></div>
+  <div class="wrap">
+    <p class="kicker">IronMind Masters</p>
+    <h1>The arena doesn't end. It changes shape.</h1>
+    <p class="sub">Counseling for the later chapters of life.</p>
+    <p class="body">Retirement, loss, a changing body, a memory that isn't what it was. These are some of the hardest transitions a person faces, and most people face them without anyone in their corner. IronMind Masters is being built to change that.</p>
+    <div><a class="btn btn-gold" href="#notify">Tell me when it opens <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+  </div>
+</section>
+
+<section class="name" id="name">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Why "Masters"</p>
+      <h2>In sport, "masters" is what they call the people who never stopped showing up.</h2>
+      <p class="lede" style="margin-top:22px">Masters divisions exist because experience is worth something. Nobody in a masters field is a beginner, and nobody there is finished.</p>
+      <p>That is how this practice sees the people it will serve. You have decades of evidence that you can do hard things. What you may not have is a place to talk through this particular hard thing with someone trained to help, and without worrying your family.</p>
+    </div>
+    <aside class="quote">
+      <q>The arena doesn't end when the final buzzer sounds. It changes shape.</q>
+      <cite>Kenny Stoddart</cite>
+    </aside>
+  </div>
+</section>
+
+<section class="tint" id="focus">
+  <div class="wrap">
+    <p class="eyebrow">What it's for</p>
+    <h2>Six things people carry quietly.</h2>
+    <p class="lede" style="margin-top:18px">IronMind Masters is being designed around the concerns older adults raise most often, and the ones they raise least.</p>
+    <div class="areas">
+      <div class="area"><h3>Grief and loss</h3><p>A spouse, a sibling, lifelong friends, a home you raised a family in. Loss arrives more often in these years, and it rarely arrives one at a time.</p></div>
+      <div class="area"><h3>Depression and low mood</h3><p>Feeling flat, withdrawn or tired of it all is common later in life. It is not simply "getting older," and it is not something to wait out.</p></div>
+      <div class="area"><h3>Life after the career</h3><p>For forty years the work told you who you were and what the day was for. When it stops, the question of identity can land harder than anyone warned you.</p></div>
+      <div class="area"><h3>Living with illness</h3><p>A diagnosis or a chronic condition changes plans, routines and how you see yourself. Adjusting to that is its own piece of work.</p></div>
+      <div class="area"><h3>Memory changes</h3><p>Noticing changes in memory is frightening, for you and for the people close to you. Counseling can help with the fear, the adjustment and the conversations that follow.</p></div>
+      <div class="area"><h3>Independence and change</h3><p>Giving up the car keys, moving closer to family, accepting help. Each one can feel like a loss of standing. Each one can be worked through.</p></div>
+    </div>
+    <p class="scope">Counseling is not medical care. IronMind Masters will not diagnose or treat dementia or any physical illness, and it will work alongside your physician and other providers, not in place of them.</p>
+  </div>
+</section>
+
+<section class="dark family" id="family">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For families</p>
+      <h2>If you're here because of your mom or dad.</h2>
+      <p style="margin-top:22px;font-size:19.5px">Many of the people who find this page will be adult children. You've noticed a parent pulling back, repeating themselves, or not being themselves since a loss, and when you raise it, it goes nowhere.</p>
+      <p>That is normal. A parent often can't hear it from their own child. Hearing it from someone outside the family, who is trained for the conversation, is different.</p>
+    </div>
+    <ul class="checks">
+      <li>Your parent stays in charge of their own care.</li>
+      <li>Family can be included when your parent wants that.</li>
+      <li>You get guidance on how to help without taking over.</li>
+      <li>Caregivers carry a lot. That gets attention too.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <p class="eyebrow">The approach</p>
+    <h2 style="max-width:20em">Unhurried, private and built around your life.</h2>
+    <ol class="steps">
+      <li><h3>A conversation first</h3><p>No forms to study and no pressure. A first conversation to understand what is going on and whether this is the right fit.</p></li>
+      <li><h3>A plan that fits you</h3><p>Your history, your health, your faith and your family all shape the work. Nothing here is off the shelf.</p></li>
+      <li><h3>A steady pace</h3><p>Regular sessions at a pace you set, with the people you choose to involve, for as long as it is useful.</p></li>
+    </ol>
+    <p class="scope">Session format, location, fees and insurance details will be posted here when the practice opens.</p>
+  </div>
+</section>
+
+<section class="tint" id="kenny">
+  <div class="wrap narrow">
+    <p class="eyebrow">Meet Kenny</p>
+    <h2>Kenny Stoddart</h2>
+    <p class="lede" style="margin-top:20px">Kenny is the founder of IronMind Advisors. After 27 years as a senior executive he went back to school to study counseling, because he had learned firsthand what it costs a person to carry everything alone.</p>
+    <p>Most of his work today is with student athletes and young professionals facing their first big transition. IronMind Masters applies the same conviction at the other end of life: the transitions are just as real, and people deserve someone in their corner for them.</p>
+    <ul class="creds">
+      <li><b>Clinical training</b><span>Completing an MA in Clinical Mental Health Counseling at Liberty University, a CACREP-accredited program, under approved clinical supervision.</span></li>
+      <li><b>Education</b><span>The Citadel, Class of 1997. MBA, The Citadel, 2024.</span></li>
+      <li><b>Experience</b><span>27 years as a senior executive. Mental strength and leadership coach.</span></li>
+    </ul>
+    <p class="note">Kenny is a counselor in training. He is not yet a licensed mental health counselor, and IronMind Masters will not open until the required licensure and supervision are in place.</p>
+  </div>
+</section>
+
+<section id="notify">
+  <div class="wrap">
+    <div class="card">
+      <p class="eyebrow">Not open yet</p>
+      <h2>Want to know when it opens?</h2>
+      <p>Leave an email address and you'll get one message when IronMind Masters begins accepting clients. Nothing else.</p>
+      <form name="masters-notify" method="POST" action="/masters" data-netlify="true" data-netlify-honeypot="bot-field" id="notify-form">
+        <input type="hidden" name="form-name" value="masters-notify">
+        <p style="display:none"><label>Leave this empty: <input name="bot-field"></label></p>
+        <div class="field">
+          <label for="mn-email">Your email address</label>
+          <div class="row">
+            <input type="email" id="mn-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <button type="submit" class="btn btn-gold">Notify me</button>
+          </div>
+        </div>
+        <p class="fine">Email address only, please. This is a launch notice, not an intake form, so don't send health or personal details. Joining the list does not make you a client.</p>
+        <p class="err" id="notify-err" role="alert" hidden>That didn't go through. Please try again in a moment.</p>
+      </form>
+      <p class="done" id="notify-done" role="status" hidden>You're on the list. You'll hear from Kenny when it opens.</p>
+    </div>
+  </div>
+</section>
+
+<div class="crisis">
+  <div class="wrap">
+    <p><strong>If you or someone you love needs help now:</strong> call or text 988 to reach the Suicide and Crisis Lifeline, or call 911 in an emergency. This page is not monitored for urgent messages.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="/">IronMind Advisors</a><a href="/about">Meet Kenny</a><a href="/nextmove">The Next Move</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+    <p>IronMind Masters is in development and is not currently offering counseling, therapy or any clinical service. Nothing on this page is medical or mental health advice, and visiting it or joining the notification list does not create a counselor and client relationship.</p>
+    <p>© 2026 IronMind Advisors, LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById("notify-form");
+  if(!form || !window.fetch) return;
+  var done = document.getElementById("notify-done");
+  var err = document.getElementById("notify-err");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    err.hidden = true;
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body})
+      .then(function(r){
+        if(!r.ok) throw new Error("bad status");
+        form.hidden = true;
+        done.hidden = false;
+      })
+      .catch(function(){ err.hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>
