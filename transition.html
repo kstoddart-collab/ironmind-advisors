@@ -1614,13 +1614,13 @@
 
     if (delivery.email !== "sent" && delivery.email !== "sending"){
       delivery.email = "sending";
-      // Reuse the site's existing EmailJS service and template. The template's
+      // Use the site's existing EmailJS service and dedicated participant template. The template's
       // domain_scores field carries the complete plain-text participant report.
       fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST", headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
-          service_id: "service_rqkabua", template_id: "template_38yv0ev",
+          service_id: "service_rqkabua", template_id: "template_acfbalc",
           user_id: "uOKlxkuTvvG_oTXoM",
           template_params: {
             to_email: user.email, reply_to: "kenny@ironmindadvisors.com",
