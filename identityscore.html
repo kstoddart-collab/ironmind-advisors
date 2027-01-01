@@ -2244,11 +2244,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (typeof emailjs === 'undefined') return;
 
     const templateParams = Object.assign({
-      to_email: 'kenny@ironmindadvisors.com',
-      reply_to: state.email || 'kenny@ironmindadvisors.com'
+      to_email: 'kenny@ironmindelite.com',
+      reply_to: state.email || 'kenny@ironmindelite.com',
+      program: 'Executive Identity Gain Assessment',
+      path: 'Executive development',
+      score_pct: (r.compositeIGS / 10).toFixed(1) + '%',
+      igs_score_number: r.compositeIGS,
+      tier: r.tier.name
     }, fields);
 
-    emailjs.send('service_rqkabua', 'template_38yv0ev', templateParams)
+    emailjs.send('service_hylmth8', 'template_8fmme3m', templateParams)
       .then(function() {
         try { console.log('[assessment] EmailJS sent'); } catch (e) {}
       })
