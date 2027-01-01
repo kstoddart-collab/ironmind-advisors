@@ -986,7 +986,8 @@
       </div>
     </div>
 
-    <p class="q-fine" id="r-sent"></p>
+    <p class="q-fine" id="r-sent" role="status" aria-live="polite"></p>
+    <button class="btn btn-ghost" type="button" id="btn-retry-email" hidden>Retry email delivery</button>
   </div>
 </div>
 
@@ -1239,6 +1240,8 @@
   var current = 0;
   var user = { name:"", email:"" };
   var sent = false;
+  var delivery = { capture: "idle", email: "idle" };
+  var deliveryGeneration = 0;
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -1530,46 +1533,125 @@
     host.appendChild(note);
   }
 
-  /* ---------- CAPTURE ---------- */
-  function submitResults(total, lvl, sorted){
+  /* ---------- CAPTURE AND PARTICIPANT DELIVERY ---------- */
+  // Netlify Forms notifies Kenny. EmailJS sends the participant's full profile.
+  // These operations are independent: a captured form is not an email receipt.
+  function profileText(total, lvl){
+    var lines = ["Transition Readiness Score — your readiness profile", "",
+      user.name + ", your score is " + total + "/1,000 — " + lvl.name + ".", lvl.copy,
+      "", "YOUR THREE PILLARS"];
+    PILLARS.forEach(function(p){
+      lines.push(p.name + ": " + pillarScore(p.key) + "/" + p.max);
+    });
+    lines.push("", "YOUR EIGHT DOMAINS");
+    DOMAINS.forEach(function(d, i){ lines.push(d.name + ": " + domainScore(i) + "/100"); });
+    lines.push("", "YOUR THREE STRONGEST DOMAINS");
+    Array.prototype.forEach.call($("r-top").children, function(li){
+      lines.push(li.querySelector("span").textContent + ": " + li.querySelector("em").textContent + "/100");
+    });
+    lines.push("", "YOUR GROWTH EDGES");
+    Array.prototype.forEach.call($("r-bottom").children, function(li){
+      lines.push(li.querySelector("span").textContent + ": " + li.querySelector("em").textContent + "/100");
+    });
+    lines.push("", "YOUR 90-DAY PROTOCOL", $("r-proto-logic").textContent);
+    Array.prototype.forEach.call($("r-protocol").querySelectorAll(".phase"), function(phase){
+      lines.push("", phase.querySelector(".phase-days").textContent,
+        phase.querySelector(".phase-target").textContent,
+        phase.querySelector(".phase-name").textContent,
+        phase.querySelector(".phase-obj").textContent);
+      Array.prototype.forEach.call(phase.querySelectorAll(".phase-acts li"), function(li, i){
+        lines.push((i+1) + ". " + li.querySelector(".act-lead").textContent + " — " + li.querySelector(".act-detail").textContent);
+      });
+      lines.push("Exit standard: " + phase.querySelector(".phase-exit span").textContent);
+    });
+    lines.push("", $("r-protocol").querySelector(".proto-note").textContent,
+      "", "Discuss your profile with Kenny: https://ironmindelite.com/contact/");
+    return lines.join("\n");
+  }
+
+  function updateDeliveryStatus(){
+    var capture = delivery.capture === "sent" ? "Your results were submitted to Kenny. "
+      : delivery.capture === "failed" ? "We could not submit your results to Kenny. "
+      : "Submitting your results to Kenny. ";
+    var email = delivery.email === "sent"
+      ? "Your profile email was accepted for delivery to " + user.email + ". Check your inbox and spam folder."
+      : delivery.email === "failed"
+        ? "We could not send your profile email. Your full results remain above; retry delivery or save this page."
+        : "Sending your profile email…";
+    $("r-sent").textContent = capture + email;
+    $("btn-retry-email").hidden = !(delivery.capture === "failed" || delivery.email === "failed");
+    var pending = delivery.capture === "sending" || delivery.email === "sending";
+    $("btn-retry-email").disabled = pending;
+    $("btn-restart").disabled = pending;
+  }
+
+  function submitResults(total, lvl){
     if (sent) return;
     sent = true;
+    var generation = deliveryGeneration;
+    var domainStr = DOMAINS.map(function(d, i){ return d.name + ": " + domainScore(i); });
+    var pillarStr = PILLARS.map(function(p){ return p.name + ": " + pillarScore(p.key) + "/" + p.max; });
 
-    var domainStr = [];
-    for (var d=0; d<DOMAINS.length; d++){ domainStr.push(DOMAINS[d].name + ": " + domainScore(d)); }
-    var pillarStr = [];
-    for (var i=0;i<PILLARS.length;i++){ pillarStr.push(PILLARS[i].name + ": " + pillarScore(PILLARS[i].key) + "/" + PILLARS[i].max); }
-
-    var body = {
-      "form-name": "trs-results",
-      "name": user.name,
-      "email": user.email,
-      "score": String(total),
-      "level": lvl.name,
-      "band": lvl.band,
-      "pillars": pillarStr.join(" | "),
-      "domains": domainStr.join(" | ")
-    };
-    var enc = [];
-    for (var k in body){
-      if (Object.prototype.hasOwnProperty.call(body,k)){
-        enc.push(encodeURIComponent(k) + "=" + encodeURIComponent(body[k]));
-      }
+    if (delivery.capture !== "sent"){
+      delivery.capture = "sending";
+      var body = new URLSearchParams({
+        "form-name": "trs-results", "bot-field": "", name: user.name, email: user.email,
+        score: String(total), level: lvl.name, band: lvl.band,
+        pillars: pillarStr.join(" | "), domains: domainStr.join(" | ")
+      });
+      fetch("/", {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(), signal: AbortSignal.timeout(20000)
+      }).then(function(res){
+        if (!res.ok) throw new Error("Form submission failed");
+        if (generation === deliveryGeneration) delivery.capture = "sent";
+      })["catch"](function(){
+        if (generation === deliveryGeneration) delivery.capture = "failed";
+      }).then(function(){
+        if (generation === deliveryGeneration){ sent = false; updateDeliveryStatus(); }
+      });
     }
 
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: enc.join("&")
-    }).then(function(){
-      $("r-sent").textContent = "A copy of this profile is on its way to " + user.email + ".";
-    })["catch"](function(){
-      $("r-sent").textContent = "Your score is shown above. We couldn’t send the email copy — take a screenshot.";
-    });
+    if (delivery.email !== "sent" && delivery.email !== "sending"){
+      delivery.email = "sending";
+      // Reuse the site's existing EmailJS service and template. The template's
+      // domain_scores field carries the complete plain-text participant report.
+      fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          service_id: "service_rqkabua", template_id: "template_38yv0ev",
+          user_id: "uOKlxkuTvvG_oTXoM",
+          template_params: {
+            to_email: user.email, reply_to: "kenny@ironmindadvisors.com",
+            user_name: user.name, user_email: user.email, user_phone: "Not requested",
+            igs_score: total + "/1000", igs_tier: lvl.name,
+            domain_scores: profileText(total, lvl),
+            completion_date: new Date().toLocaleString("en-US")
+          }
+        })
+      }).then(function(res){
+        if (!res.ok) throw new Error("Participant email failed");
+        if (generation === deliveryGeneration) delivery.email = "sent";
+      })["catch"](function(){
+        if (generation === deliveryGeneration) delivery.email = "failed";
+      }).then(function(){
+        if (generation === deliveryGeneration){ sent = false; updateDeliveryStatus(); }
+      });
+    }
+    updateDeliveryStatus();
   }
+
+  $("btn-retry-email").addEventListener("click", function(){
+    if (delivery.capture === "sending" || delivery.email === "sending") return;
+    submitResults(composite(), levelFor(composite()));
+  });
 
   $("btn-restart").addEventListener("click", function(){
     answers = {}; current = 0; sent = false;
+    deliveryGeneration++;
+    delivery = { capture: "idle", email: "idle" };
+    $("btn-retry-email").hidden = true;
     $("r-sent").textContent = "";
     show("view-intro");
   });
