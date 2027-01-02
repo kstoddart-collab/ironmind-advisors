@@ -1487,7 +1487,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NJPP38RN');</script>
-<!-- End Google Tag Manager --></head>
+<!-- End Google Tag Manager --><script src="/assets/assessment-sync-v1.js"></script></head>
 <body>
 
 <!-- NAV -->
@@ -1633,7 +1633,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </p>
 
       <form id="capture-form" class="capture-form" novalidate>
-        <input type="email" id="capture-email" class="text-input" placeholder="Email address" autocomplete="email" required />
+        <p style="font-size:14px;line-height:1.6">Your name, contact details, answers and report are shared with Coach Kenny and stored in his private assessment inbox. No marketing signup.</p><input type="email" id="capture-email" class="text-input" placeholder="Email address" autocomplete="email" required />
         <div id="capture-email-err" class="capture-err"></div>
 
         <input type="tel" id="capture-phone" class="text-input" placeholder="Phone (optional)" autocomplete="tel" />
@@ -2199,6 +2199,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   });
 
   function sendResultsEmail() {
+    if(state.results) window.AssessmentSync.submit({kind:"executive",name:state.name,email:state.email,phone:state.phone,answers:state.answers.map(a=>[...a])});
     if (!state.results) return;
 
     const r = state.results;
@@ -2483,6 +2484,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   // RETAKE / CLEAR
   document.getElementById('retake-btn').addEventListener('click', function() {
+    window.AssessmentSync.reset();
     state.answers = Array.from({ length: 8 }, () => Array(5).fill(null));
     state.currentDomain = 0;
     state.completed = false;
